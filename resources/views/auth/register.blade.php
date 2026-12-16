@@ -1,52 +1,99 @@
+
 <x-guest-layout>
+
+<div style="width: 500px; max-width: 100%;"
+class="max-w-sm bg-white rounded-xl shadow-lg p-4">
+
+    <div class="text-center mb-7">
+        
+    <h1 style="color: #6c4ab6;" class="text-3xl font-bold">
+    Task Manager
+</h1>
+        <p class="text-gray-500 mt-2">
+            Create your account to get started.
+        </p>
+    </div>
+
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
-        <!-- Name -->
         <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
+            <x-input-label for="name" :value="__('Name')" class="text-[#29243d] font-semibold" />
+
+            <x-text-input
+                id="name"
+                class="block mt-2 w-full rounded-lg border-gray-300 focus:border-[#6c4ab6] focus:ring-[#6c4ab6]"
+                type="text"
+                name="name"
+                :value="old('name')"
+                required
+                autofocus
+                autocomplete="name"
+            />
+
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
+        <div class="mt-5">
+            <x-input-label for="email" :value="__('Email Address')" class="text-[#29243d] font-semibold" />
+
+            <x-text-input
+                id="email"
+                class="block mt-2 w-full rounded-lg border-gray-300 focus:border-[#6c4ab6] focus:ring-[#6c4ab6]"
+                type="email"
+                name="email"
+                :value="old('email')"
+                required
+                autocomplete="username"
+            />
+
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+        <div class="mt-5">
+            <x-input-label for="password" :value="__('Password')" class="text-[#29243d] font-semibold" />
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
+            <x-text-input
+                id="password"
+                class="block mt-2 w-full rounded-lg border-gray-300 focus:border-[#6c4ab6] focus:ring-[#6c4ab6]"
+                type="password"
+                name="password"
+                required
+                autocomplete="new-password"
+            />
 
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+        <div class="mt-5">
+            <x-input-label for="password_confirmation" :value="__('Confirm Password')" class="text-[#29243d] font-semibold" />
 
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
+            <x-text-input
+                id="password_confirmation"
+                class="block mt-2 w-full rounded-lg border-gray-300 focus:border-[#6c4ab6] focus:ring-[#6c4ab6]"
+                type="password"
+                name="password_confirmation"
+                required
+                autocomplete="new-password"
+            />
 
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
+        <button type="submit"
+    style="width: 100%; margin-top: 28px; padding: 12px; background-color: #6c4ab6; color: white; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;">
+    Register
+</button>
 
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
+        <p class="text-center text-sm text-gray-600 mt-6">
+            Already have an account?
+            <a href="{{ route('login') }}"
+               class="text-[#6c4ab6] font-semibold hover:underline">
+                Log In
+            </a>
+        </p>
+
     </form>
+</div>
+
 </x-guest-layout>

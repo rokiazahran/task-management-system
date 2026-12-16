@@ -15,12 +15,18 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+
 Route::get('/', function () {
+    if (auth()->check()) {
+        return redirect()->route('dashboard');
+    }
+
     return view('welcome');
 });
 
+
 Route::get('/dashboard', [TaskController::class, 'dashboard'])
-    ->middleware(['auth', 'verified'])
+->middleware('auth')
     ->name('dashboard');
 
 Route::middleware('auth')->group(function () {
